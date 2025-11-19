@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: springboot-consumer-1
+
+  # RabbitMQ Configuration
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: admin
+    password: admin123
+    virtual-host: /
+
+    # Connection settings
+    connection-timeout: 10000
+    requested-heartbeat: 60
+
+    # Listener configuration
+    listener:
+      simple:
+        acknowledge-mode: auto
+        prefetch: 1
+        default-requeue-rejected: false
+        retry:
+          enabled: true
+          initial-interval: 3000
+          max-attempts: 3
+          multiplier: 2
+
+# RabbitMQ Resources Configuration
+rabbitmq:
+  queue:
+    name: SimpleQueue-1
+
+# Logging Configuration
+logging:
+  level:
+    com.example.consumer: INFO
+    org.springframework.amqp: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
